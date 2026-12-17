@@ -146,7 +146,6 @@ uuid = { version = "1.21.0", features = ["v4"], default-features = false }
 serde_derive = "1.0.228"
 toml = { version = "1.0.3", default-features = false, features = ["display", "serde"] }
 serde = "1.0.228"
-backtrace = "0.3.76"
 sysinfo = { version = "0.38.3", default-features = false, features = ["system"] }
 
 [lints]
