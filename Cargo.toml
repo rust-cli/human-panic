@@ -110,7 +110,7 @@ zero_sized_map_values = "warn"
 
 [package]
 name = "human-panic"
-version = "2.0.8"
+version = "2.0.9"
 description = "Panic messages for humans"
 categories = ["command-line-interface"]
 keywords = ["cli", "panic"]

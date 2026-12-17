@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 <!-- next-header -->
 ## [Unreleased] - ReleaseDate
 
+## [2.0.9] - 2026-12-17
+
 ### Performance
 - Improve build times by dropping dependency on `backtrace` in favor of the standard library
 
@@ -270,7 +272,8 @@ and choose a nightly that actually exists.
 ```
 
 <!-- next-url -->
-[Unreleased]: https://github.com/rust-cli/human-panic/compare/v2.0.8...HEAD
+[Unreleased]: https://github.com/rust-cli/human-panic/compare/v2.0.9...HEAD
+[2.0.9]: https://github.com/rust-cli/human-panic/compare/v2.0.8...v2.0.9
 [2.0.8]: https://github.com/rust-cli/human-panic/compare/v2.0.7...v2.0.8
 [2.0.7]: https://github.com/rust-cli/human-panic/compare/v2.0.6...v2.0.7
 [2.0.6]: https://github.com/rust-cli/human-panic/compare/v2.0.5...v2.0.6
