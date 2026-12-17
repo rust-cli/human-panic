@@ -3,13 +3,11 @@
 //! A `Report` contains the metadata collected about the event
 //! to construct a helpful error message.
 
+use std::backtrace::Backtrace;
 use std::error::Error;
-use std::fmt::Write as FmtWrite;
-use std::mem;
 use std::panic::PanicHookInfo;
 use std::{env, path::Path, path::PathBuf};
 
-use backtrace::Backtrace;
 use serde_derive::Serialize;
 use uuid::Uuid;
 
@@ -51,7 +49,7 @@ impl Report {
         let operating_system =
             sysinfo::System::long_os_version().unwrap_or_else(|| "unknown".to_owned());
         let operating_system = format!("{operating_system} [{cpu_arch}]");
-        let backtrace = render_backtrace();
+        let backtrace = Backtrace::force_capture().to_string();
 
         Self {
             crate_version: version.into(),
@@ -109,69 +107,4 @@ impl Report {
         std::fs::write(&file_path, toml.as_bytes())?;
         Ok(file_path)
     }
-}
-
-fn render_backtrace() -> String {
-    //We take padding for address and extra two letters
-    //to pad after index.
-    #[allow(unused_qualifications)] // needed for pre-1.80 MSRV
-    const HEX_WIDTH: usize = mem::size_of::<usize>() * 2 + 2;
-    //Padding for next lines after frame's address
-    const NEXT_SYMBOL_PADDING: usize = HEX_WIDTH + 6;
-
-    let mut backtrace = String::new();
-
-    //Here we iterate over backtrace frames
-    //(each corresponds to function's stack)
-    //We need to print its address
-    //and symbol(e.g. function name),
-    //if it is available
-    let bt = Backtrace::new();
-    let symbols = bt
-        .frames()
-        .iter()
-        .flat_map(|frame| {
-            let symbols = frame.symbols();
-            if symbols.is_empty() {
-                vec![(frame, None, "<unresolved>".to_owned())]
-            } else {
-                symbols
-                    .iter()
-                    .map(|s| {
-                        (
-                            frame,
-                            Some(s),
-                            s.name()
-                                .map(|n| n.to_string())
-                                .unwrap_or_else(|| "<unknown>".to_owned()),
-                        )
-                    })
-                    .collect::<Vec<_>>()
-            }
-        })
-        .collect::<Vec<_>>();
-    let begin_unwind = "rust_begin_unwind";
-    let begin_unwind_start = symbols
-        .iter()
-        .position(|(_, _, n)| n == begin_unwind)
-        .unwrap_or(0);
-    for (entry_idx, (frame, symbol, name)) in symbols.iter().skip(begin_unwind_start).enumerate() {
-        let ip = frame.ip();
-        let _ = writeln!(backtrace, "{entry_idx:4}: {ip:HEX_WIDTH$?} - {name}");
-        if let Some(symbol) = symbol {
-            //See if there is debug information with file name and line
-            if let (Some(file), Some(line)) = (symbol.filename(), symbol.lineno()) {
-                let _ = writeln!(
-                    backtrace,
-                    "{:3$}at {}:{}",
-                    "",
-                    file.display(),
-                    line,
-                    NEXT_SYMBOL_PADDING
-                );
-            }
-        }
-    }
-
-    backtrace
 }
