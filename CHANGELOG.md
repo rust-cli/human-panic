@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 <!-- next-header -->
 ## [Unreleased] - ReleaseDate
 
+### Performance
+- Improve build times by dropping dependency on `backtrace` in favor of the standard library
+
 ## [2.0.8] - 2026-04-02
 
 ### Documentation
