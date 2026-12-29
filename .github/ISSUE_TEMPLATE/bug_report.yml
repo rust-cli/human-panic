@@ -43,10 +43,10 @@ body:
         Choose the closest match,
         even if you later reproduced the bug another way.
       options:
+        - Other (please elaborate in Notes)
         - Using it
         - Fuzzing
         - While working on something else
         - Inspecting of source code, manual or automated
-        - Other (please elaborate in Notes)
     validations:
       required: true
