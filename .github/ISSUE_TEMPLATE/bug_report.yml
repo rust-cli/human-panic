@@ -5,6 +5,21 @@ body:
   - type: markdown
     attributes:
       value: Thanks for filing a 🐛 bug report 😄!
+  - type: dropdown
+    id: discovery
+    attributes:
+      label: Initially found by
+      description: >
+        Choose the closest match,
+        even if you later reproduced the bug another way.
+      options:
+        - Other (please elaborate in Notes)
+        - Using it
+        - Fuzzing
+        - While working on something else
+        - Inspecting of source code, manual or automated
+    validations:
+      required: true
   - type: textarea
     id: steps
     attributes:
@@ -35,18 +50,3 @@ body:
     attributes:
       label: Additional Context
       description: Any other context about the problem here.
-  - type: dropdown
-    id: discovery
-    attributes:
-      label: Initially found by
-      description: >
-        Choose the closest match,
-        even if you later reproduced the bug another way.
-      options:
-        - Other (please elaborate in Notes)
-        - Using it
-        - Fuzzing
-        - While working on something else
-        - Inspecting of source code, manual or automated
-    validations:
-      required: true
