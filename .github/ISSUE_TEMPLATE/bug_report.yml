@@ -16,8 +16,8 @@ body:
         - Other (see Additional Context)
         - Using it
         - Fuzzing
-        - While working on something else
         - Inspecting of source code, manual or automated
+        - While working on something else
     validations:
       required: true
   - type: textarea
