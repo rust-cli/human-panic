@@ -1,0 +1,52 @@
+name: Bug Report
+description: Create a report to help us improve
+labels: ["C-bug", "S-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for filing a 🐛 bug report 😄!
+  - type: dropdown
+    id: discovery
+    attributes:
+      label: Initially found by
+      description: >
+        Choose the closest match,
+        even if you later reproduced the bug another way.
+      options:
+        - Other (see Additional Context)
+        - Using it
+        - Fuzzing
+        - Inspecting of source code, manual or automated
+        - While working on something else
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Minimal reproducible code
+      description: Please write a minimal yet complete set of steps to reproduce the problem
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual Behaviour
+      description: When I do like *this*, *that* is happening and I think it shouldn't.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behaviour
+      description: I think *this* should happen instead.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional Context
+      description: Any other context about the problem here.
