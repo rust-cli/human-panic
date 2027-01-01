@@ -1,8 +1,7 @@
-<!-- Thanks for helping out! -->
-
 ### What does this PR try to solve?
 
 <!-- a maintainer-approved Issue is required for non-trivial changes -->
+
 Fixes #<!-- Issue # -->
 
 ### Notes to reviewers
